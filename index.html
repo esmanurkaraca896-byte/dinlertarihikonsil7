@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7 Ekümenik Konsil &amp; Hıristiyanlık Tarihi Yolculuğu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #090b12;
+      --bg-slate: #111625;
+      --west-amber: #b47b2b;
+      --west-gold: #f0be5b;
+      --east-violet: #6d3b8e;
+      --east-lilac: #b88ce0;
+      --emerald-accent: #1ea885;
+      --crimson-alert: #e04848;
+      --glass-bg: rgba(17, 22, 37, 0.78);
+      --glass-border: rgba(240, 190, 91, 0.26);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-obsidian);
+      color: #f4f5f9;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(180, 123, 43, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 20%, rgba(109, 59, 142, 0.22), transparent 46%),
+        radial-gradient(circle at 50% 90%, rgba(30, 168, 133, 0.08), transparent 50%);
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Cinzel', serif;
+    }
+
+    /* 3D Utility & Surface Styles */
+    .panel-3d {
+      background: linear-gradient(155deg, rgba(24, 31, 52, 0.9), rgba(12, 16, 29, 0.94));
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.55),
+        0 2px 0 rgba(255, 255, 255, 0.07) inset,
+        0 -4px 14px rgba(0, 0, 0, 0.45) inset;
+      backdrop-filter: blur(14px);
+    }
+
+    .btn-3d {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, filter 0.16s ease;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.55), 0 10px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-3d:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 7px 0 rgba(0, 0, 0, 0.6), 0 14px 24px rgba(240, 190, 91, 0.18);
+    }
+
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.5), 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    /* 3D Teslis (Trinity) Life Orbs */
+    .teslis-orb {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+
+    .teslis-orb.active-orb {
+      background: radial-gradient(circle at 30% 28%, #fff4cc, #f0be5b 55%, #8a5614 100%);
+      color: #1a1206;
+      border: 1.5px solid #ffe8a3;
+      box-shadow:
+        0 0 14px rgba(240, 190, 91, 0.65),
+        0 4px 10px rgba(0, 0, 0, 0.5),
+        inset 0 2px 3px rgba(255, 255, 255, 0.7);
+      transform: translateY(-1px) scale(1);
+    }
+
+    .teslis-orb.lost-orb {
+      background: radial-gradient(circle at 35% 35%, #272b3b, #121520 85%);
+      color: rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.8);
+      transform: scale(0.9);
+    }
+
+    .orb-shake {
+      animation: orbHit 0.45s ease;
+    }
+
+    @keyframes orbHit {
+      0%, 100% { transform: translateX(0) scale(0.9); }
+      25% { transform: translateX(-5px) scale(0.85); }
+      75% { transform: translateX(5px) scale(0.85); }
+    }
+
+    /* 3D Council Node Pins */
+    .council-pin-3d {
+      perspective: 700px;
+      transform-style: preserve-3d;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+    }
+
+    .council-pin-3d:hover {
+      transform: translateY(-6px) scale(1.07) rotateX(6deg);
+      z-index: 30;
+    }
+
+    .pin-cap-3d {
+      background: linear-gradient(145deg, rgba(240, 190, 91, 0.95), rgba(166, 108, 29, 0.95));
+      color: #161007;
+      box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.6),
+        0 0 18px rgba(240, 190, 91, 0.35),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.7);
+    }
+
+    .pin-cap-east {
+      background: linear-gradient(145deg, rgba(169, 118, 224, 0.96), rgba(92, 43, 133, 0.96));
+      color: #ffffff;
+      box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.6),
+        0 0 18px rgba(184, 140, 224, 0.4),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .pin-cap-completed {
+      background: linear-gradient(145deg, rgba(46, 204, 161, 0.95), rgba(18, 118, 92, 0.95));
+      color: #ffffff;
+      box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.6),
+        0 0 18px rgba(30, 168, 133, 0.45),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+    }
+
+    /* Timeline Bar */
+    .timeline-track {
+      background: linear-gradient(90deg, rgba(180, 123, 43, 0.25), rgba(109, 59, 142, 0.3), rgba(30, 168, 133, 0.22));
+      border: 1px solid rgba(240, 190, 91, 0.25);
+    }
+
+    /* 3D Finale Stage */
+    .finale-3d-cube-wrap {
+      perspective: 1200px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .finale-3d-monument {
+      width: 128px;
+      height: 128px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: monumentSpin 12s linear infinite;
+    }
+
+    @keyframes monumentSpin {
+      0% { transform: rotateX(-20deg) rotateY(0deg); }
+      50% { transform: rotateX(16deg) rotateY(180deg); }
+      100% { transform: rotateX(-20deg) rotateY(360deg); }
+    }
+
+    .monument-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      border: 1.5px solid rgba(240, 190, 91, 0.75);
+      background: radial-gradient(circle at 30% 30%, rgba(240, 190, 91, 0.32), rgba(109, 59, 142, 0.36) 70%, rgba(12, 16, 28, 0.92));
+      box-shadow: 0 0 32px rgba(240, 190, 91, 0.28), inset 0 0 22px rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      backface-visibility: visible;
+    }
+
+    .face-front  { transform: translateZ(64px); }
+    .face-back   { transform: rotateY(180deg) translateZ(64px); }
+    .face-right  { transform: rotateY(90deg) translateZ(64px); }
+    .face-left   { transform: rotateY(-90deg) translateZ(64px); }
+    .face-top    { transform: rotateX(90deg) translateZ(64px); }
+    .face-bottom { transform: rotateX(-90deg) translateZ(64px); }
+
+    /* Enhanced 3D Depth & Lock Badges */
+    .map-3d-stage {
+      perspective: 1150px;
+      transform-style: preserve-3d;
+    }
+
+    .map-3d-board {
+      transform: rotateX(9deg) rotateY(-1.5deg) scale(0.985);
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
+      box-shadow:
+        0 26px 55px rgba(0, 0, 0, 0.82),
+        0 0 35px rgba(240, 190, 91, 0.14);
+    }
+
+    .map-3d-board:hover {
+      transform: rotateX(4deg) rotateY(0deg) scale(1);
+    }
+
+    .map-3d-board.all-unlocked-fx {
+      animation: mapUnifiedPulse 2.4s ease-in-out infinite;
+      box-shadow:
+        0 0 45px rgba(240, 190, 91, 0.45),
+        0 0 75px rgba(169, 118, 224, 0.35),
+        0 28px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    @keyframes mapUnifiedPulse {
+      0%, 100% { filter: brightness(1) saturate(1); }
+      50% { filter: brightness(1.12) saturate(1.22); }
+    }
+
+    .lock-badge-3d {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .lock-badge-locked {
+      background: rgba(15, 23, 42, 0.92);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+    }
+
+    .lock-badge-unlocked {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.5);
+    }
+
+    .cross-life-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 900;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cross-life-active {
+      background: radial-gradient(circle at 30% 25%, #fff3c4, #f0be5b 58%, #8f5612 100%);
+      color: #1a1105;
+      border: 1.5px solid #ffe699;
+      box-shadow:
+        0 0 14px rgba(240, 190, 91, 0.65),
+        0 4px 10px rgba(0, 0, 0, 0.55);
+      transform: translateY(-1px) scale(1);
+    }
+
+    .cross-life-lost {
+      background: rgba(15, 23, 42, 0.75);
+      color: rgba(148, 163, 184, 0.28);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      transform: scale(0.88);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(11, 15, 26, 0.6);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(240, 190, 91, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(240, 190, 91, 0.6);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-400/30 selection:text-amber-200">
+
+  <!-- TOP NAVIGATION / HUD BAR -->
+  <header class="sticky top-0 z-40 panel-3d border-b border-amber-400/25">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Left: Hamburger Menu Button & Title -->
+      <div class="flex items-center gap-3">
+        <button
+          id="hamburger-btn"
+          type="button"
+          aria-label="Menüyü ve Kavram Haritasını Aç"
+          class="btn-3d w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500/25 to-purple-600/30 border border-amber-300/45 flex flex-col items-center justify-center gap-1.5 text-amber-200 cursor-pointer"
+        >
+          <span class="w-5 h-0.5 bg-amber-200 rounded-full"></span>
+          <span class="w-5 h-0.5 bg-amber-200 rounded-full"></span>
+          <span class="w-5 h-0.5 bg-amber-200 rounded-full"></span>
+        </button>
+
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-amber-300 text-lg">☧</span>
+            <span class="font-display font-bold text-sm sm:text-lg tracking-wide text-white">
+              7 Ekümenik Konsil Yolculuğu
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-300/85 hidden sm:block">
+            325–787 Ekümenik Konsiller • Tarih Atlası &amp; 3D Bilgi Oyunu
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Teslis (3 Lives = "Hak"), Score, Karne & Sound Toggle -->
+      <div class="flex items-center gap-2 sm:gap-4 flex-wrap">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-slate-950/75 border border-amber-400/25" title="Doğru / Yanlış Bilme Hakkı — 3 Hristiyan Haç Hakkı">
+          <span class="text-[11px] uppercase tracking-wider text-amber-200/90 font-semibold hidden md:inline">
+            Bilme Hakkı:
+          </span>
+          <div id="teslis-lives-container" class="flex items-center gap-1.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="px-3 py-1.5 rounded-2xl bg-slate-950/75 border border-purple-400/30 flex items-center gap-2">
+          <span class="text-[11px] uppercase tracking-wider text-purple-200/80 font-semibold">Puan:</span>
+          <span id="hud-score" class="font-extrabold text-amber-300 text-sm sm:text-base">0</span>
+        </div>
+
+        <button
+          id="open-report-btn"
+          type="button"
+          class="btn-3d px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500/85 to-amber-600/85 text-slate-950 font-bold text-xs sm:text-sm cursor-pointer"
+        >
+          Yolculuk Karnesi
+        </button>
+
+        <button
+          id="sound-toggle-btn"
+          type="button"
+          aria-label="Sesleri Aç veya Kapat"
+          class="btn-3d w-10 h-10 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-amber-400/50 flex items-center justify-center text-amber-200 cursor-pointer"
+          title="Ses Efektleri Aç/Kapat"
+        >
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
+
+    <!-- Historical Timeline Banner -->
+    <section class="panel-3d rounded-3xl p-4 sm:p-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">
+            4. Yüzyıldan Orta Çağ'a Tarih &amp; Konsil Hattı
+          </span>
+          <h2 class="text-lg sm:text-2xl font-bold text-white mt-1.5">
+            Ekümenik Konsiller ve Hıristiyanlık Tarihi Haritası
+          </h2>
+        </div>
+        <div class="flex items-center gap-2 text-xs flex-wrap">
+          <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 font-medium">
+            ● Batı / Roma Hattı
+          </span>
+          <span class="px-2.5 py-1 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-200 font-medium">
+            ● Doğu / Konstantinopolis &amp; Anadolu Hattı
+          </span>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-medium">
+            ✓ Tamamlanan Konsil
+          </span>
+        </div>
+      </div>
+
+      <!-- Interactive Timeline Strip -->
+      <div class="timeline-track rounded-2xl p-3 overflow-x-auto">
+        <div class="min-w-[740px] flex items-center justify-between gap-2 text-[11px] sm:text-xs">
+          <button type="button" onclick="focusCouncil(1)" class="px-2.5 py-1.5 rounded-xl bg-slate-950/75 hover:bg-amber-500/25 border border-amber-400/35 text-amber-200 font-semibold cursor-pointer">
+            325 • I. İznik
+          </button>
+          <span class="text-amber-300/60">──▶</span>
+          <button type="button" onclick="focusCouncil(2)" class="px-2.5 py-1.5 rounded-xl bg-slate-950/75 hover:bg-purple-500/25 border border-purple-400/35 text-purple-200 font-semibold cursor-pointer">
+            381 • I. İstanbul
+          </button>
+          <span class="text-amber-300/60">──▶</span>
+          <button type="button" onclick="focusCouncil(3)" class="px-2.5 py-1.5 rounded-xl bg-slate-950/75 hover:bg-purple-500/25 border border-purple-400/35 text-purple-200 font-semibold cursor-pointer">
+            431 • Efes
+          </button>
+          <span class="text-amber-300/60">──▶</span>
+          <button type="button" onclick="focusCouncil(4)" class="px-2.5 py-1.5 rounded-xl bg-slate-950/75 hover:bg-purple-500/25 border border-purple-400/35 text-purple-200 font-semibold cursor-pointer">
+            451 • Kadıköy
+          </button>
+          <span class="text-amber-300/60">──▶</span>
+          <span class="px-2.5 py-1.5 rounded-xl bg-fuchsia-950/60 border border-fuchsia-400/30 text-fuchsia-200">
+            527–565 • Justinianus (553 II. İstanbul)
+          </span>
+          <span class="text-amber-300/60">──▶</span>
+          <button type="button" onclick="focusCouncil(6)" class="px-2.5 py-1.5 rounded-xl bg-slate-950/75 hover:bg-purple-500/25 border border-purple-400/35 text-purple-200 font-semibold cursor-pointer">
+            680–681 • III. İstanbul
+          </button>
+          <span class="text-amber-300/60">──▶</span>
+          <span class="px-2.5 py-1.5 rounded-xl bg-amber-950/60 border border-amber-400/30 text-amber-200">
+            726–787 / 814–842 • İkonoklazma
+          </span>
+          <span class="text-amber-300/60">──▶</span>
+          <button type="button" onclick="focusCouncil(7)" class="px-2.5 py-1.5 rounded-xl bg-slate-950/75 hover:bg-amber-500/25 border border-amber-400/45 text-amber-300 font-bold cursor-pointer">
+            787 • II. İznik
+          </button>
+          <span class="text-amber-300/60">──▶</span>
+          <span class="px-2.5 py-1.5 rounded-xl bg-slate-900/80 border border-slate-600/40 text-slate-300">
+            1054 • Büyük Skizma
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 3D HISTORICAL ATLAS & MISSION STAGE -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+      <!-- Left/Center: 3D Stylistic Map Canvas + Interactive Council Pins (8 cols) -->
+      <section class="xl:col-span-8 panel-3d rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-xl font-bold text-amber-200">
+              3D Tarihî Merkezler Haritası
+            </h3>
+            <p class="text-xs text-slate-300">
+              Bir konsil merkezine tıklayarak tarihî metni inceleyin ve 10 puanlık soruları yanıtlayın.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              id="open-concept-map-quick-btn"
+              type="button"
+              class="btn-3d px-3 py-1.5 rounded-xl bg-purple-600/35 hover:bg-purple-600/50 border border-purple-300/40 text-purple-100 text-xs font-semibold cursor-pointer"
+            >
+              🕸️ Kavram Haritası
+            </button>
+            <button
+              id="open-notes-quick-btn"
+              type="button"
+              class="btn-3d px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-300/40 text-amber-200 text-xs font-semibold cursor-pointer"
+            >
+              📖 Detaylı Notlar
+            </button>
+          </div>
+        </div>
+
+        <!-- 3D Styled Mediterranean / Anatolia / Marmara / Levant Atlas Board -->
+        <div class="map-3d-stage w-full">
+          <div id="map-3d-board" class="map-3d-board relative w-full h-[390px] sm:h-[460px] rounded-2xl overflow-hidden border border-amber-400/35 bg-[#080d18]">
+          <svg viewBox="0 0 1000 540" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="seaGradient3D" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0b172a" />
+                <stop offset="50%" stop-color="#11223d" />
+                <stop offset="100%" stop-color="#091221" />
+              </linearGradient>
+              <linearGradient id="westGoldLand" x1
